@@ -3,6 +3,7 @@ import NotEepyCore
 
 struct SettingsTab: View {
     @Bindable var model: AppModel
+    let updater: Updater
     @State private var opensAtLogin = LaunchAtLogin.isEnabled
 
     var body: some View {
@@ -31,7 +32,21 @@ struct SettingsTab: View {
                     .foregroundStyle(.red)
                     .fixedSize(horizontal: false, vertical: true)
             }
+
+            Divider()
+            HStack {
+                Text("Version \(Self.version)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                if updater.isEnabled {
+                    Button("Check for Updates…") { updater.checkForUpdates() }
+                        .controlSize(.small)
+                }
+            }
         }
         .toggleStyle(TrailingSwitchToggleStyle())
     }
+
+    private static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
 }

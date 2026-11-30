@@ -9,17 +9,39 @@ A macOS menu bar app that keeps your Mac awake using `caffeinate`.
 
 While a timer or no-eepy window is active, the app runs `caffeinate -ims -w <app pid>` (add `d` when the display should stay on). The `-w` flag makes caffeinate exit if not-eepy quits.
 
-## Build and run
+## Install
+
+### Download (recommended)
+
+Download `not-eepy-<version>.zip` from [Releases](https://github.com/mcrolf/not-eepy/releases), unzip it, and move **not-eepy.app** to Applications. Releases are signed and notarized by Apple.
+
+Downloads update themselves: not-eepy checks GitHub for a new release once a day and offers to install it, or choose **Check for Updates…** in the Settings tab. Updates are verified with the release's signing key before they install.
+
+The nudge dingle needs Accessibility access: allow not-eepy under System Settings > Privacy & Security > Accessibility.
+
+### Build from source
 
 Requires macOS 14+, Xcode or the Command Line Tools, and `rsvg-convert` (`brew install librsvg`).
 
 ```sh
-./scripts/build-app.sh   # builds build/not-eepy.app
+./scripts/build-app.sh   # builds build/not-eepy.app, ad hoc signed
 open build/not-eepy.app
 swift test               # core logic tests
 ```
 
-The app is ad-hoc signed. macOS ties Accessibility access to the signature, so after a rebuild you may need to remove and re-add not-eepy under System Settings > Privacy & Security > Accessibility for the nudge dingle.
+Source builds are ad hoc signed and don't update themselves. macOS ties Accessibility access to the signature, so after a rebuild you may need to remove and re-add not-eepy in the Accessibility list.
+
+## Releasing
+
+```sh
+./scripts/release.sh 1.1.0   # builds, notarizes, and publishes v1.1.0 with its appcast.xml
+```
+
+Releases need a Developer ID Application certificate, notarytool credentials in the keychain (profile `NOTARY_PROFILE`, default `llama-bar`), and the Sparkle update key stored under the keychain account `not-eepy`. Back that key up; installed copies only accept updates signed with it:
+
+```sh
+.build/artifacts/sparkle/Sparkle/bin/generate_keys --account not-eepy -x <file>
+```
 
 ## Artwork
 

@@ -1,0 +1,16 @@
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax
+        run: for script in scripts/*.sh; do zsh -n "$script"; done
+      - name: Tests
+        run: swift test

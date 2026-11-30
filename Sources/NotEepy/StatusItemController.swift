@@ -10,17 +10,17 @@ final class StatusItemController: NSObject {
     private let popover = NSPopover()
     private var eventMonitor: Any?
 
-    init(model: AppModel) {
+    init(model: AppModel, updater: Updater) {
         self.model = model
         super.init()
-        configurePopover()
+        configurePopover(updater: updater)
         configureButton()
         model.onSync = { [weak self] in self?.refresh() }
         refresh()
     }
 
-    private func configurePopover() {
-        let hosting = NSHostingController(rootView: MenuView(model: model))
+    private func configurePopover(updater: Updater) {
+        let hosting = NSHostingController(rootView: MenuView(model: model, updater: updater))
         hosting.sizingOptions = .preferredContentSize
         popover.contentViewController = hosting
         popover.behavior = .transient

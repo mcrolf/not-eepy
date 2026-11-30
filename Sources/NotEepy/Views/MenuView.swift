@@ -12,6 +12,7 @@ struct MenuView: View {
     }
 
     let model: AppModel
+    let updater: Updater
     @State private var tab: Tab = .timer
 
     var body: some View {
@@ -28,7 +29,7 @@ struct MenuView: View {
                 case .timer: TimerTab(model: model)
                 case .schedule: ScheduleTab(model: model)
                 case .dingle: DingleTab(model: model)
-                case .settings: SettingsTab(model: model)
+                case .settings: SettingsTab(model: model, updater: updater)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
