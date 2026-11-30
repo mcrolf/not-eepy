@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Design/mascot-eepy.svg" alt="not-eepy mascot, eyes closed and drooling over her coffee" width="200">
+</p>
+
 # not-eepy
 
 A macOS menu bar app that keeps your Mac awake using `caffeinate`.
