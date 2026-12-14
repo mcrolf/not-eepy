@@ -13,10 +13,10 @@ struct WeekStrip: View {
         VStack(alignment: .leading, spacing: 3) {
             ForEach(Weekday.displayOrder) { day in
                 HStack(spacing: 6) {
-                    Text(day.initial)
+                    Text(day.shortName)
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(.secondary)
-                        .frame(width: 12)
+                        .frame(width: 28, alignment: .leading)
                     GeometryReader { geometry in
                         dayBar(for: day, width: geometry.size.width)
                     }
@@ -24,7 +24,7 @@ struct WeekStrip: View {
                 }
             }
             HStack(spacing: 0) {
-                Spacer().frame(width: 18)
+                Spacer().frame(width: 34)
                 ForEach(["12a", "6a", "12p", "6p"], id: \.self) { label in
                     Text(label).frame(maxWidth: .infinity, alignment: .leading)
                 }

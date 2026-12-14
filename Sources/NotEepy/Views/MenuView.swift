@@ -39,6 +39,7 @@ struct MenuView: View {
                 Spacer()
                 Button("Quit not-eepy") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
+                    .controlSize(.small)
             }
         }
         .padding(16)
@@ -51,22 +52,31 @@ private struct StatusHeader: View {
     let model: AppModel
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(StatusText.title(for: model))
+                    .font(.system(.title, design: .rounded, weight: .bold))
+                Text(StatusText.detail(for: model))
+                    .font(.callout)
+                    .monospacedDigit()
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(.white)
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 0)
             Image(nsImage: model.isAwake ? MascotImages.awake : MascotImages.eepy)
                 .resizable()
                 .interpolation(.high)
-                .frame(width: 56, height: 56)
+                .frame(width: 82, height: 82)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(StatusText.title(for: model))
-                    .font(.title3.weight(.semibold))
-                Text(StatusText.detail(for: model))
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .monospacedDigit()
-            }
-            .accessibilityElement(children: .combine)
-            Spacer(minLength: 0)
+        }
+        .padding(.leading, 16)
+        .padding(.trailing, 4)
+        .padding(.vertical, 2)
+        .background {
+            RoundedRectangle(cornerRadius: 14)
+                .fill(LinearGradient(colors: [Theme.midnight, Theme.plum],
+                                     startPoint: .leading, endPoint: .trailing))
         }
     }
 }

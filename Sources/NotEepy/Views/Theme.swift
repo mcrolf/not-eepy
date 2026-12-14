@@ -14,6 +14,9 @@ enum Theme {
         appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .black : .white
     })
 
+    static let midnight = Color(red: 0.13, green: 0.11, blue: 0.26)
+    static let plum = Color(red: 0.31, green: 0.18, blue: 0.36)
+
     static let popoverWidth: CGFloat = 340
 }
 

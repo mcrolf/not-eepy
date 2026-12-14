@@ -17,13 +17,22 @@ struct TimerTab: View {
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(NotEepySettings.timerPresetMinutes, id: \.self) { minutes in
                     Button { model.startTimer(for: TimeInterval(minutes * 60)) } label: {
-                        Text("\(minutes) min").frame(maxWidth: .infinity)
+                        HStack(alignment: .firstTextBaseline, spacing: 3) {
+                            Text("\(minutes)")
+                                .font(.system(.title3, design: .rounded, weight: .semibold))
+                            Text("min")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.bordered)
                     .controlSize(.large)
                     .accessibilityLabel("Stay awake for \(minutes) minutes")
                 }
             }
+
+            Divider()
 
             Text("Custom time")
                 .font(.headline)

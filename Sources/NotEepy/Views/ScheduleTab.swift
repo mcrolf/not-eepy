@@ -66,7 +66,6 @@ private struct NoEepyWindowRow: View {
         }
         .padding(10)
         .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 8))
-        .opacity(window.isEnabled ? 1 : 0.6)
     }
 
     private func clockBinding(_ keyPath: WritableKeyPath<NoEepyWindow, ClockTime>) -> Binding<Date> {
@@ -87,14 +86,15 @@ private struct DayChips: View {
                 Button {
                     if isOn { days.remove(day) } else { days.insert(day) }
                 } label: {
-                    Text(day.initial)
+                    Text(day.shortName)
                         .font(.caption.weight(.semibold))
-                        .frame(width: 28, height: 24)
+                        .frame(maxWidth: .infinity, minHeight: 24)
                         .foregroundStyle(isOn ? Theme.onAccent : Color.primary)
                         .background(isOn ? Theme.accent : Color.secondary.opacity(0.15),
                                     in: RoundedRectangle(cornerRadius: 6))
                 }
                 .buttonStyle(.plain)
+                .help(day.name)
                 .accessibilityLabel(day.name)
                 .accessibilityValue(isOn ? "Included" : "Not included")
                 .accessibilityAddTraits(isOn ? .isSelected : [])
